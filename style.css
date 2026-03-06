@@ -1,0 +1,219 @@
+/* style.css */
+
+/* Обнуление базовых отступов и сброс стилей */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', 'Helvetica', 'Arial', sans-serif;
+  background: linear-gradient(145deg, #fce4e8 0%, #f8d7e3 40%, #fff3e6 100%);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Декоративные цветы на фоне (псевдоэлементы) */
+body::before,
+body::after {
+  content: '';
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle at 30% 30%, rgba(255, 200, 220, 0.3) 0%, transparent 70%),
+              radial-gradient(circle at 70% 80%, rgba(255, 230, 150, 0.25) 0%, transparent 70%);
+  border-radius: 50%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+body::before {
+  top: -100px;
+  left: -100px;
+  transform: rotate(25deg);
+}
+
+body::after {
+  bottom: -100px;
+  right: -80px;
+  transform: rotate(-15deg);
+}
+
+/* Заголовок */
+h1 {
+  font-size: 2.5rem;
+  font-weight: 500;
+  color: #5e3a4c;
+  text-shadow: 2px 2px 10px rgba(255, 255, 255, 0.8);
+  margin-bottom: 30px;
+  text-align: center;
+  letter-spacing: 1px;
+  position: relative;
+  z-index: 2;
+  animation: fadeInDown 1s ease;
+}
+
+/* Общие стили для полей ввода, select и кнопки */
+input, select, button {
+  font-size: 1.2rem;
+  padding: 14px 24px;
+  border: none;
+  border-radius: 60px;
+  outline: none;
+  transition: all 0.3s ease;
+  width: 100%;
+  max-width: 400px;
+  margin: 12px 0;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+/* Специфичные стили для input и select */
+input {
+  background: rgba(255, 255, 255, 0.9);
+}
+
+input:focus, select:focus {
+  box-shadow: 0 8px 25px rgba(255, 140, 170, 0.4);
+  border-color: #ffb3c6;
+  background: white;
+}
+
+/* Стили для select (стрелка) */
+select {
+  appearance: none;
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="%23aa7a8c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>');
+  background-repeat: no-repeat;
+  background-position: right 20px center;
+  background-size: 18px;
+  color: #4a2c3b;
+}
+
+/* Исправляем неправильный тег options (в HTML написано <options>) */
+/* Тем не менее, стилизуем option внутри select */
+select option {
+  background: white;
+  color: #4a2c3b;
+  padding: 10px;
+}
+
+/* Кнопка */
+button {
+  background: linear-gradient(135deg, #ffb6c1, #ff9eb5);
+  color: white;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+  border: none;
+  box-shadow: 0 12px 25px rgba(255, 150, 180, 0.5);
+  max-width: 300px;
+  margin-top: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+button:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 30px rgba(255, 120, 160, 0.6);
+  background: linear-gradient(135deg, #ffa5b9, #ff8aa8);
+}
+
+button:active {
+  transform: translateY(0);
+  box-shadow: 0 10px 20px rgba(255, 100, 140, 0.5);
+}
+
+/* Поле вывода поздравления */
+#output {
+  margin-top: 40px;
+  padding: 25px 30px;
+  background: rgba(255, 245, 250, 0.85);
+  backdrop-filter: blur(8px);
+  border-radius: 50px;
+  font-size: 1.8rem;
+  font-weight: 400;
+  color: #552e44;
+  text-align: center;
+  max-width: 600px;
+  width: 100%;
+  box-shadow: 0 20px 35px rgba(200, 120, 140, 0.25);
+  border: 1px solid rgba(255, 220, 240, 0.9);
+  line-height: 1.5;
+  word-break: break-word;
+  transition: opacity 0.5s ease, transform 0.3s ease;
+  opacity: 0;
+  transform: scale(0.95);
+  animation: popIn 0.5s forwards;
+}
+
+/* Анимации */
+@keyframes fadeInDown {
+  0% {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Дополнительные украшения: маленькие цветочки вокруг (можно добавить через псевдоэлементы) */
+body {
+  position: relative;
+}
+
+/* Стили для маленьких экранов */
+@media (max-width: 600px) {
+  h1 {
+    font-size: 2rem;
+  }
+
+  input, select, button {
+    font-size: 1rem;
+    padding: 12px 20px;
+  }
+
+  #output {
+    font-size: 1.5rem;
+    padding: 20px 25px;
+  }
+}
+
+/* Красивая плашка для placeholder */
+input::placeholder {
+  color: #bb8f9f;
+  font-style: italic;
+  opacity: 0.8;
+}
+
+/* Убираем стандартную обводку у select в Firefox */
+select:-moz-focusring {
+  color: transparent;
+  text-shadow: 0 0 0 #000;
+}
+
+/* Добавим немного воздушности между элементами */
+br {
+  display: none; /* убираем возможные лишние переносы, если они есть */
+}
